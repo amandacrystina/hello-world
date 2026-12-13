@@ -4,11 +4,11 @@
 
 ### Navegação
 
--  [01 · Conceitos](#01--conceitos)
--  [02 · Configuração](#02--configuração)
--  [03 · Fluxo de trabalho](#03--fluxo-de-trabalho)
--  [04 · Histórico e diferenças](#04--histórico-e-diferenças)
--  [05 · Branches](#05--branches)
+- [01 · Conceitos](#01--conceitos)
+- [02 · Configuração](#02--configuração)
+- [03 · Fluxo de trabalho](#03--fluxo-de-trabalho)
+- [04 · Histórico e diferenças](#04--histórico-e-diferenças)
+- [05 · Branches](#05--branches)
 
 ---
 
@@ -34,30 +34,21 @@
 | `commit` | Uma referência à árvore do projeto, informações de autoria, mensagem e referências aos commits anteriores, quando existem. |
 | `tag`    | Uma referência a um objeto e metadados de uma tag anotada, como nome, mensagem e assinatura opcional. |
 
-**Fazer um commit** significa registrar no histórico do projeto as alterações que você preparou.
-
 ---
 
 ## 02 · Configuração
 
-Em `git log --oneline`, **git** é o comando, **log** é o subcomando e **--oneline** é uma opção. Outros exemplos de subcomandos são `pull` e `push`.
+O comando `git` aceita subcomandos como `pull` e `push`, além de opções como `--global`.
 
-### Consultar a versão e a ajuda
-
-```bash
-git --version
-git --help
-```
-
-###  Definir nome e e-mail
-
-```bash
-git config --global user.name "First Last"
-git config --global user.email "me@example.com"
-```
+| Comando | Função |
+| --- | --- |
+| `git --version` | Exibe a versão instalada. |
+| `git --help` | Abre a ajuda. |
+| `git config --global user.name "First Last"` | Define o nome do autor dos commits. |
+| `git config --global user.email "me@example.com"` | Define o e-mail do autor. |
 
 > [!TIP]
-> Para usar um nome ou e-mail diferente em um único projeto, execute os comandos dentro do repositório e troque `--global` por `--local`.
+> Para configurar apenas o repositório atual, troque `--global` por `--local`.
 
 ---
 
@@ -72,24 +63,10 @@ git config --global user.email "me@example.com"
 
 ### Registrar alterações
 
-```text
-Arquivos editados       Área de preparação       Histórico
-       │                        │                    │
-       └──── git add ──────────►│                    │
-                                └── git commit ─────►│
-```
-
-```bash
-git add src/
-git status
-git diff --staged
-git commit -m "Atualiza os arquivos de src"
-```
-
-- `git add src/` prepara as alterações na pasta `src/`.
-- `git status` mostra quais alterações já estão preparadas e quais ainda ficaram de fora.
-- `git diff --staged` permite revisar o que vai entrar no commit.
-- `git commit` registra as alterações preparadas. A opção `-m` define a mensagem.
+1. `git add src/` prepara as alterações da pasta `src/`.
+2. `git status` mostra o que já foi preparado e o que ficou de fora.
+3. `git diff --staged` compara as alterações preparadas com o commit atual.
+4. `git commit -m "Atualiza os arquivos de src"` registra as alterações preparadas com a mensagem indicada por `-m`.
 
 ---
 
@@ -108,7 +85,6 @@ git commit -m "Atualiza os arquivos de src"
 | Comando                | O que compara |
 | ---------------------- | --- |
 | `git diff`             | A árvore de trabalho e a área de preparação. |
-| `git diff --staged`    | A área de preparação e o commit atual. |
 | `git diff HEAD~1`      | O commit anterior e a árvore de trabalho atual, incluindo alterações locais em arquivos rastreados. |
 | `git diff HEAD~1 HEAD` | O commit anterior e o atual, sem incluir alterações locais. |
 
@@ -121,32 +97,8 @@ Para consultar uma versão anterior, use `git checkout <hash-do-commit>`. O Git 
 | Ação                                     | Comando |
 | ---------------------------------------- | --- |
 | Listar branches locais                   | `git branch --list` |
-| Criar uma branch                         | `git branch fix-incomplete-high-score` |
+| Criar uma branch sem mudar para ela      | `git branch fix-incomplete-high-score` |
 | Mudar para a nova branch                 | `git checkout fix-incomplete-high-score` |
+| Criar e mudar em um só comando           | `git checkout -b fix-incomplete-high-score` |
 | Voltar para a branch principal           | `git checkout main` |
 | Excluir a branch local após a integração | `git branch --delete fix-incomplete-high-score` |
-
-> [!NOTE]
-> Criar uma branch com `git branch` mantém você na branch atual. Use `git checkout` para mudar de branch.
-
----
-
-### Revisão rápida
-
-<details>
-<summary>Como conferir o que vai entrar no próximo commit?</summary>
-
-Use `git diff --staged` para revisar as alterações preparadas.
-
-</details>
-
-<details>
-<summary>Como criar uma branch e mudar para ela em um só comando?</summary>
-
-```bash
-git checkout -b fix-incomplete-high-score
-```
-
-A opção `-b` cria a branch antes de mudar para ela.
-
-</details>
