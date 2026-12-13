@@ -1,14 +1,14 @@
-# 🌱 Introdução ao Git
+# Introdução ao Git
 
-> **GitHub Foundations** · Parte `1/2` · Caderno de estudos
+> **GitHub Foundations** · Parte `1/2`
 
-### 🧭 Navegação
+### Navegação
 
-- 📚 [01 · Conceitos](#01--conceitos)
-- ⚙️ [02 · Configuração](#02--configuração)
-- 🛠️ [03 · Fluxo de trabalho](#03--fluxo-de-trabalho)
-- 🔎 [04 · Histórico e diferenças](#04--histórico-e-diferenças)
-- 🌿 [05 · Branches](#05--branches)
+-  [01 · Conceitos](#01--conceitos)
+-  [02 · Configuração](#02--configuração)
+-  [03 · Fluxo de trabalho](#03--fluxo-de-trabalho)
+-  [04 · Histórico e diferenças](#04--histórico-e-diferenças)
+-  [05 · Branches](#05--branches)
 
 ---
 
@@ -25,7 +25,7 @@
 | **HEAD**                                | Referência que normalmente aponta para a branch atual. Também pode apontar diretamente para um commit. |
 | **Remoto**                              | Referência a outro repositório Git. Ao clonar um repositório, o Git geralmente cria um remoto chamado `origin`. |
 
-### 📦 Os quatro tipos de objeto
+### Os quatro tipos de objeto
 
 | Objeto   | O que armazena |
 | -------- | --- |
@@ -49,7 +49,7 @@ git --version
 git --help
 ```
 
-### 👤 Definir nome e e-mail
+###  Definir nome e e-mail
 
 ```bash
 git config --global user.name "First Last"
@@ -103,7 +103,7 @@ git commit -m "Atualiza os arquivos de src"
 | `git log --oneline` | Resumo com um commit por linha. |
 | `git log --graph`   | Diagrama que mostra como as linhas de desenvolvimento se separam e se unem. |
 
-### 🔍 Comparar versões
+### Comparar versões
 
 | Comando                | O que compara |
 | ---------------------- | --- |
@@ -131,7 +131,7 @@ Para consultar uma versão anterior, use `git checkout <hash-do-commit>`. O Git 
 
 ---
 
-### 🧠 Revisão rápida
+### Revisão rápida
 
 <details>
 <summary>Como conferir o que vai entrar no próximo commit?</summary>
