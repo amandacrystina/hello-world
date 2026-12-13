@@ -8,6 +8,7 @@
 - [02 · Estados dos arquivos](#02--estados-dos-arquivos)
 - [03 · GitHub Flow](#03--github-flow)
 - [04 · Gitflow](#04--gitflow)
+- [05 · Issues e Discussions](#05--issues-e-discussions)
 
 ---
 
@@ -77,3 +78,16 @@ Uma branch fixa de homologação como `stage` pode receber várias versões, enq
 
 > **Atenção ao rebase e ao squash**  
 > O Gitflow clássico usa commits de merge para mostrar onde as branches se juntaram. O `rebase` reescreve o histórico dos commits reaplicados, e o `squash` agrupa vários commits em um só. Antes de usá-los, confira se a equipe precisa preservar o histórico das integrações.
+
+---
+
+## 05 · Issues e Discussions
+
+| Recurso | Quando usar | Exemplo |
+| --- | --- | --- |
+| **Issues** | Acompanhar tarefas, bugs ou sugestões que exigem uma ação. | Corrigir o erro ao redefinir a senha. |
+| **Discussions** | Tirar dúvidas, explorar ideias e ouvir a comunidade. | Como podemos simplificar a recuperação de senha? |
+
+**Issues** podem ser criadas no repositório ou a partir de uma tarefa, um rascunho no Projects, um comentário em uma issue ou PR, uma linha de código ou uma URL com campos preenchidos.
+
+**Discussions** seguem a visibilidade do repositório. Depois de habilitar o recurso nas configurações, organize as conversas por categorias, como *Perguntas e respostas* e *Ideias*.
