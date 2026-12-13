@@ -67,11 +67,13 @@ O Gitflow separa o desenvolvimento da preparação de versões. É útil para la
 | --- | --- | --- |
 | `master` | Mantém o código pronto para produção. | `main`, `prod` |
 | `develop` | Reúne mudanças da próxima versão. | `dev`, `development` |
-| `feature/*` | Isola o desenvolvimento de uma funcionalidade. | `feat/*` |
+| `feature/*` | Isola o desenvolvimento de uma funcionalidade. | `feat/*` se o projeto aceitar |
 | `release/*` | Permite testar e ajustar uma versão antes do lançamento. | `stage`, `staging` quando usados para essa etapa |
 | `hotfix/*` | Corrige um problema urgente em produção. | `emergency-fix/*` |
 
-Os nomes variam por equipe. Uma branch fixa de homologação como `stage` pode receber várias versões, enquanto uma `release/*` costuma existir para um único lançamento.
+> **Prefira `feature/` a `feat/`.** Confira o padrão do projeto antes de criar a branch. Em equipes que exigem `feature/`, os revisores podem fechar o PR só por causa do prefixo.
+
+Uma branch fixa de homologação como `stage` pode receber várias versões, enquanto uma `release/*` costuma existir para um único lançamento.
 
 > **Atenção ao rebase e ao squash**  
 > O Gitflow clássico usa commits de merge para mostrar onde as branches se juntaram. O `rebase` reescreve o histórico dos commits reaplicados, e o `squash` agrupa vários commits em um só. Antes de usá-los, confira se a equipe precisa preservar o histórico das integrações.
