@@ -1,41 +1,30 @@
 # Code scanning
 
-> **Code scanning** identifica possíveis vulnerabilidades e erros no código. **CodeQL** é o mecanismo de análise do GitHub que procura esses problemas.
+> **Code scanning** reúne no GitHub alertas de possíveis vulnerabilidades e erros no código.
 
-## 01 · Como funciona o CodeQL
+## 01 · Quem faz o quê
 
-1. Cria um banco de dados que representa o código do repositório.
-2. Executa consultas para identificar padrões de código inseguro.
-3. Exibe os problemas encontrados como alertas na aba **Security**.
-
-Quando uma nova análise confirma a correção, o GitHub fecha o alerta.
-
-**Linguagens compatíveis** incluem C/C++, C#, Go, Java/Kotlin, JavaScript/TypeScript, Python, Ruby e Swift.
-
-## 02 · Formas de configuração
-
-| Configuração | Como funciona |
+| Termo | Função |
 | --- | --- |
-| **Padrão** | O GitHub escolhe as linguagens, as consultas e os gatilhos e executa a análise pelo GitHub Actions. |
-| **Avançada** | Você personaliza o arquivo YAML do workflow que usa a ação `github/codeql-action`. |
-| **CI externo** | Você executa a CLI do CodeQL em outro sistema de integração contínua e envia os resultados ao GitHub. |
+| **GitHub Actions** | Automatiza a execução dos workflows. |
+| **CodeQL** | Busca vulnerabilidades com consultas sobre o código. |
+| **ESLint** | Verifica regras de JavaScript, como o uso de variáveis declaradas. Funciona sem o CodeQL. |
+| **SARIF** | Formato de relatório em JSON que tanto o CodeQL quanto ferramentas externas podem gerar. |
 
-## 03 · Gatilhos da configuração padrão
+## 02 · Configuração do CodeQL
 
-| Evento | Quando a análise é executada |
+- **Padrão** — o GitHub escolhe linguagens, consultas e gatilhos.
+- **Avançada** — workflow personalizável em YAML (`.yml`).
+- **CI externo** — execução pela CLI do CodeQL fora do GitHub Actions.
+
+**Gatilhos padrão** — push e PR do próprio repositório para a branch padrão ou protegida, além do agendamento semanal quando há atividade recente.
+
+**Upload de SARIF** — GitHub Actions (`upload-sarif`), CLI do CodeQL ou API REST.
+
+## 03 · Onde conferir
+
+| Local | O que aparece |
 | --- | --- |
-| **Push** | Ao enviar alterações para a branch padrão ou uma branch protegida. |
-| **Pull request** | Ao abrir ou atualizar um PR do próprio repositório com destino à branch padrão ou a uma branch protegida. |
-| **Agendamento** | Semanalmente, se um push ou PR tiver disparado uma análise nos últimos 180 dias. |
-
-## 04 · Onde acompanhar os resultados
-
-| Local | O que consultar |
-| --- | --- |
-| **Actions** | Histórico, status e logs das execuções. |
-| **Pull request → Checks** | Verificações executadas para aquele PR. |
-| **Security → Code scanning** | Alertas de possíveis vulnerabilidades e erros. |
-
-## 05 · Uso do GitHub Actions
-
-Em repositórios públicos, os executores padrão hospedados pelo GitHub são gratuitos. Em repositórios privados, as análises nesses executores consomem os minutos mensais do plano. O uso excedente pode gerar cobranças.
+| **Actions** | Execuções e logs dos workflows. |
+| **PR → Checks** | Verificações daquele PR. |
+| **Security → Code scanning** | Alertas encontrados nas análises. |
